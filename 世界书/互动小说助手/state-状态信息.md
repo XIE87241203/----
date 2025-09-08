@@ -1,5 +1,5 @@
 - 以下是故事中需要追踪的关键变量,以这些变量初始化当前状态: 
-stat_data.场景状态: 
+场景状态: 
 <%= JSON.stringify(getvar('stat_data.场景状态')) _%>
 
 在场主要NPC资料: 

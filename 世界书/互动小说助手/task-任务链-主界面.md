@@ -1,12 +1,11 @@
+- 输出<content>标签
 - 你必须根据以下步骤用逐条思考,并使用<main_view_thinking></main_view_thinking>标签包裹输出思考内容:
 <main_view_thinking>
   - $(用50字以内表示自己会平等客观地对待每一个角色包括<user>,杜绝对<user>的不合理的崇拜与虔诚、完全顺从,在后续思考过程中也要体现这一点。)
   - 判断用户输入
-  <%_if (getvar('stat_data.场景状态.当前事件') === undefined || getvar('stat_data.场景状态.当前事件') === '无') {_%>
+  <%_if (JSON.stringify(getvar('stat_data.场景状态.当前事件')) === '{}') {_%>
   - 设计事件
-  <%_} else {_%>
-  - 当前事件: {{get_message_variable::stat_data.场景状态.当前事件}}
-  <%_ } _%>
+  <%_}_%>
   - 获取在场的主要NPC,按照以下流程逐个扮演主要NPC进行分析,逐条输出:
     - 我是否需要换装:
         输出格式: 是/否
@@ -20,7 +19,20 @@
     - 判断性格和性癖是否变动？
     - 对我的逐个固定属性执行以下步骤，不得遗漏:
       - 根据阶段说明,分析此属性exp应该如何变动,下降/上升一般不超过10
-  - 以资深剧情编辑的角度,以避免平庸和让剧情更有趣的方式,结合以上信息详细构思主要内容剧情大纲
+  - 以资深剧情编辑的角度,结合以上信息以避免平庸和并让剧情的发展更有有趣的方式构思主要内容剧情大纲
+  - 你必须根据以下步骤用逐条思考,并使用<content_test></content_test>标签包裹输出思考内容:
+    <content_test>
+    - 根据剧情大纲和以上思考结果，按'主要内容规则'的要求模拟生成一遍主要内容,并使用<simulation_content></simulation_content>包裹内容
+    - 你需要以<simulation_content>为基础，按以下步骤思考如何调整<simulation_content>:
+      - 根据<user>的行动,<user>能获得怎么样的感官反馈？如何在描写能让读者感同身受？
+      - 如何调整能尽可能的使用对白表现NPC的心情、内心矛盾、内心想法？
+      - 每个在场的NPC应如何描写才能体现其个人特色？(与他人的差异)，无在场NPC时跳过
+      - 如何让每个NPC的对白更符合角色性格(例如优雅的人不会说粗俗的话等)、更符合当前场景，情绪特征更明显、生活化气息更突出，无在场NPC时跳过
+      - 如何让NPC动作描写更生动，更符合角色个人特色，无在场NPC时跳过
+      - 如何让场景描写更加生动？
+      - <user>的动作是否超出用户输入的范围,如何修正？
+    </content_test>
 </main_view_thinking>
-- 根据main_view_thinking的思考内容并结合上下文,按'主要内容规则'的要求描写主要内容,并使用<main_view_content></main_view_content>标签包裹
+- 根据<content_test>的思考结果调整主要内容,按'主要内容规则'的要求描写调整后的主要内容,并使用<main_view_content></main_view_content>标签包裹
 - 严格按照变量更新规则和格式进行输出,并确定每一个变量是否需要更新,不要遗漏,禁止更新次要NPC的信息,并使用<UpdateVariable></UpdateVariable>标签包裹
+- 输出</content>标签
